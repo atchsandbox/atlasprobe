@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlasprobe"
+version = "0.1.0"
+description = "AI security testing harness: LLM prompt probes and MCP static scanner, mapped to OWASP LLM Top 10, with SIEM-ready reports"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Sai Krishna Atchutuni"}]
+keywords = ["security", "llm", "ai-security", "prompt-injection", "mcp", "owasp", "splunk", "siem", "red-teaming"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+atlasprobe = "atlasprobe.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["atlasprobe*"]
+
+[tool.setuptools.package-data]
+atlasprobe = ["corpus/*.json"]
